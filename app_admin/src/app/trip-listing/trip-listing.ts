@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TripCardComponent } from '../trip-card/trip-card';
 
 import { TripDataService } from '../services/trip-data';
+import { AuthenticationService } from '../services/authentication';
 import { Trip } from '../models/trip';
 
 import { Router } from '@angular/router';
@@ -23,15 +24,24 @@ export class TripListingComponent implements OnInit {
 
   constructor(
     private tripDataService: TripDataService, 
+    private authenticationService: AuthenticationService,
     private router: Router
     ) {
     console.log('trip-listing constructor');
+  }
+
+  
+  ngOnInit(): void {
+    this.getStuff();
   }
 
   public addTrip(): void {
     this.router.navigate(['add-trip']);
   }
 
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
 
   private getStuff(): void {
     this.tripDataService.getTrips()
@@ -53,8 +63,5 @@ export class TripListingComponent implements OnInit {
       })
   }
 
-  ngOnInit(): void {
-    console.log('ngOnInit');
-    this.getStuff();
-  }
+ 
 }
