@@ -31,8 +31,8 @@ export class TripCardComponent implements OnInit {
   }
 
   public editTrip(trip: Trip) {
-    localStorage.removeItem('TripCode');
-    localStorage.setItem('TripCode', trip.code);
+    localStorage.removeItem('tripCode');
+    localStorage.setItem('tripCode', trip.code);
     this.router.navigate(['edit-trip'])
   }
 }

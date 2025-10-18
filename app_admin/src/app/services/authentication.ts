@@ -3,6 +3,7 @@ import { BROWSER_STORAGE } from '../storage';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
 import { TripDataService } from '../services/trip-data';
+import { Observable, map, tap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService {
@@ -52,21 +53,16 @@ export class AuthenticationService {
     return { email, name } as User;
   }
 
-  // Login using TripDataService; save token on success
-  public login(user: User, passwd: string): void {
-    this.tripDataService.login(user, passwd).subscribe({
-      next: (value: AuthResponse) => {
-        if (value?.token) {
-          // console.log(value);
-          this.authResp = value;
-          this.saveToken(this.authResp.token);
-        }
-      },
-      error: (err: any) => {
-        console.log('Error:', err);
-      }
-    });
+  public login(user: User, passwd: string): Observable<void> {
+    return this.tripDataService.login(user, passwd).pipe(
+      tap((res: AuthResponse) => {
+        if (res?.token) this.saveToken(res.token);
+      }),
+      map(() => void 0)
+    );
   }
+
+  
 
   // Register using TripDataService; save token on success
   public register(user: User, passwd: string): void {

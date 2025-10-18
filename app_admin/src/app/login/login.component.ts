@@ -44,13 +44,21 @@ export class LoginComponent implements OnInit {
   }
 
   private doLogin(): void {
-    const newUser = {
+    const newUser: User = {
       name: this.credentials.name,
       email: this.credentials.email
-    } as User;
+    };
 
     // Trigger login (saves token inside AuthenticationService on success)
-    this.authenticationService.login(newUser, this.credentials.password);
+    this.authenticationService.login(newUser, this.credentials.password).subscribe({
+    next: () => this.router.navigate(['']),  
+    error: (err) => {
+      this.formError =
+        err?.error?.message || 'Login failed. Please check your credentials.';
+    }
+  });
+
+  
 
     // Immediate check
     if (this.authenticationService.isLoggedIn()) {
